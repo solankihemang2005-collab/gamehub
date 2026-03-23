@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Last of Us 1</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+<header class="hero lou1-hero">
+    <div class="overlay">
+        <h1>The Last of Us Part I</h1>
+        <p>A Journey of Survival and Hope</p>
+
+        <!-- ACTION BUTTONS -->
+        <div class="hero-buttons">
+            <button class="primary">▶ Play</button>
+            <button class="secondary">🎬 Trailer</button>
+            <button class="secondary">❤️ Wishlist</button>
+        </div>
+    </div>
+</header>
+
+<section class="content">
+
+    <!-- IMAGE -->
+    <div class="image-container">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/86/The_Last_of_Us_Part_I_cover.jpg/250px-The_Last_of_Us_Part_I_cover.jpg">
+    </div>
+
+    <!-- GAME STATS -->
+    <div class="info-grid">
+        <div class="card">🎮 Genre <br><b>Action / Adventure</b></div>
+        <div class="card">📅 Release <br><b>2013 / Remake 2022</b></div>
+        <div class="card">🕹 Platform <br><b>PS3 / PS4 / PS5</b></div>
+        <div class="card">🏆 Awards <br><b>Multiple GOTY</b></div>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="description">
+        <h2>Story</h2>
+        <p>
+            The Last of Us Part I follows Joel and Ellie as they journey across a 
+            dangerous post-apocalyptic United States. Their bond grows stronger as 
+            they face infected creatures and hostile survivors.
+        </p>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-box">
+        <p>Game Completion: <span id="progressText">0%</span></p>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <button onclick="increaseProgress()">+ Progress</button>
+    </div>
+
+    <!-- RATING -->
+    <div class="rating">
+        <h2>Rate This Game</h2>
+        <span onclick="rate(1)">⭐</span>
+        <span onclick="rate(2)">⭐</span>
+        <span onclick="rate(3)">⭐</span>
+        <span onclick="rate(4)">⭐</span>
+        <span onclick="rate(5)">⭐</span>
+        <p id="ratingText"></p>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <div class="buttons">
+        <button onclick="goBack()">⬅ Back</button>
+    </div>
+
+</section>
+
+<script>
+let progress = 0;
+
+function goBack() {
+    window.location.href = "index.html";
+}
+
+function rate(stars) {
+    document.getElementById("ratingText").innerText = "You rated: " + stars + " ⭐";
+}
+
+function increaseProgress() {
+    if (progress < 100) {
+        progress += 10;
+        document.getElementById("progressFill").style.width = progress + "%";
+        document.getElementById("progressText").innerText = progress + "%";
+    }
+}
+</script>
+
+</body>
+</html>

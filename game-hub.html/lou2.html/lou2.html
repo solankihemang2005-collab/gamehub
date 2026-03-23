@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Last of Us Part II</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+
+    <!-- BACKGROUND VIDEO -->
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <!-- OVERLAY CONTENT -->
+    <div class="overlay">
+        <h1>The Last of Us Part II</h1>
+        <p>Ellie’s Dark Journey of Revenge</p>
+
+        <div class="hero-buttons">
+            <button class="primary">▶ Play</button>
+            <button class="secondary" onclick="scrollToTrailer()">🎬 Trailer</button>
+            <button class="secondary">❤️ Wishlist</button>
+        </div>
+    </div>
+
+</header>
+
+<!-- CONTENT -->
+<section class="content">
+
+    <!-- IMAGE -->
+    <div class="image-container">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrJi2JIhjxQXW3Iwjpnnf0jphKxHjgfFl7qg&s">
+    </div>
+
+    <!-- GLASS CARDS -->
+    <div class="info-grid">
+        <div class="card">🎮 Action Adventure</div>
+        <div class="card">📅 2020 Release</div>
+        <div class="card">🕹 PS4 / PS5</div>
+        <div class="card">🏆 GOTY Winner</div>
+    </div>
+
+    <!-- STORY -->
+    <div class="description">
+        <h2>Story</h2>
+        <p>
+            A brutal emotional journey of revenge and consequences in a broken world.
+        </p>
+    </div>
+
+    <!-- TRAILER -->
+    <div class="trailer-section" id="trailer">
+        <h2>Official Trailer</h2>
+        
+        </iframe>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-box">
+        <p>Game Completion: <span id="progressText">0%</span></p>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <button onclick="increaseProgress()">+ Progress</button>
+    </div>
+
+
+    <!-- RATING -->
+    <div class="rating">
+        <span onclick="rate(1)">⭐</span>
+        <span onclick="rate(2)">⭐</span>
+        <span onclick="rate(3)">⭐</span>
+        <span onclick="rate(4)">⭐</span>
+        <span onclick="rate(5)">⭐</span>
+        <p id="ratingText"></p>
+    </div>
+
+    <button onclick="goBack()">⬅ Back</button>
+
+</section>
+
+<script>
+function goBack() {
+    window.location.href = "index.html";
+}
+
+function rate(stars) {
+    document.getElementById("ratingText").innerText = "Rated: " + stars + " ⭐";
+}
+
+function scrollToTrailer() {
+    document.getElementById("trailer").scrollIntoView({ behavior: "smooth" });
+}
+
+function increaseProgress() {
+    if (progress < 100) {
+        progress += 10;
+        document.getElementById("progressFill").style.width = progress + "%";
+        document.getElementById("progressText").innerText = progress + "%";
+    }
+}
+
+</script>
+
+</body>
+</html>

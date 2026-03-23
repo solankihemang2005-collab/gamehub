@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVerse</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="frontpage.css">
+</head>
+
+<body>
+
+<!-- 🔥 Background Video -->
+<video autoplay muted loop id="bg-video">
+    <source src="bg.mp4" type="video/mp4">
+</video>
+
+<!-- Dark Overlay -->
+<div class="overlay"></div>
+
+<!-- 🔝 Header -->
+<header>
+    <h1>🎮 GameVerse</h1>
+    <p>Explore Legendary Games</p>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search games...">
+        <button onclick="searchGame()">Search</button>
+    </div>
+</header>
+
+<!-- 🎮 Game Section -->
+<section class="games">
+
+    <!-- LOU1 -->
+    <div class="game-card" onclick="openGame('lou1.html')">
+        <img src="images/lou1.jpg" alt="LOU1">
+        <div class="game-info">
+            <h3>The Last of Us Part I</h3>
+        </div>
+    </div>
+
+    <!-- LOU2 -->
+    <div class="game-card" onclick="openGame('lou2.html')">
+        <img src="images/lou2.jpg" alt="LOU2">
+        <div class="game-info">
+            <h3>The Last of Us Part II</h3>
+        </div>
+    </div>
+
+    <!-- GOW -->
+    <div class="game-card" onclick="openGame('gow.html')">
+        <img src="images/gow.jpg" alt="GOW">
+        <div class="game-info">
+            <h3>God of War Ragnarok</h3>
+        </div>
+    </div>
+
+    <!-- SPIDERMAN -->
+    <div class="game-card" onclick="openGame('spiderman.html')">
+        <img src="images/spiderman.jpg" alt="Spiderman">
+        <div class="game-info">
+            <h3>Spider-Man 2</h3>
+        </div>
+    </div>
+
+</section>
+
+<script>
+function openGame(page) {
+    window.location.href = page;
+}
+
+function searchGame() {
+    let query = document.getElementById("searchInput").value.toLowerCase().trim();
+
+    if (query.includes("last of us 1") || query.includes("lou1")) {
+        window.location.href = "lou1.html";
+    }
+    else if (query.includes("last of us 2") || query.includes("lou2")) {
+        window.location.href = "lou2.html";
+    }
+    else if (query.includes("god of war") || query.includes("gow")) {
+        window.location.href = "gow.html";
+    }
+    else if (query.includes("spiderman")) {
+        window.location.href = "spiderman.html";
+    }
+    else {
+        alert("Game not found!");
+    }
+}
+</script>
+
+</body>
+</html>

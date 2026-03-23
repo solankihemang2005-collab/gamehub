@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God of War Ragnarök</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+
+<body>
+
+<!-- HERO -->
+<header class="hero">
+
+    <!-- VIDEO BACKGROUND -->
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="videos/gow.mp4" type="video/mp4">
+    </video>
+
+    <!-- OVERLAY -->
+    <div class="overlay">
+        <h1>God of War Ragnarök</h1>
+        <p>Kratos & Atreus face the end of the world</p>
+
+        <div class="hero-buttons">
+            <button class="primary">▶ Play</button>
+            <button class="secondary" onclick="scrollToTrailer()">🎬 Trailer</button>
+            <button class="secondary">❤️ Wishlist</button>
+        </div>
+    </div>
+
+</header>
+
+<!-- CONTENT -->
+<section class="content">
+
+    <!-- IMAGE -->
+    <div class="image-container">
+        <img src="images/gow.jpg" alt="God of War">
+    </div>
+
+    <!-- INFO -->
+    <div class="info-grid">
+        <div class="card">🎮 Action Adventure</div>
+        <div class="card">📅 2022 Release</div>
+        <div class="card">🕹 PS4 / PS5</div>
+        <div class="card">🏆 GOTY Nominee</div>
+    </div>
+
+    <!-- STORY -->
+    <div class="description">
+        <h2>Story</h2>
+        <p>
+            Kratos and Atreus journey across the Nine Realms as Ragnarök approaches. 
+            Facing gods, monsters, and fate itself, they must decide who they are willing to become.
+        </p>
+    </div>
+
+    <!-- TRAILER -->
+    <div class="trailer-section" id="trailer">
+        <h2>Official Trailer</h2>
+        <iframe 
+            src="https://www.youtube.com/embed/EE-4GvjKcfs?autoplay=0&mute=1"
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <!-- RATING -->
+    <div class="rating">
+        <h2>Rate This Game</h2>
+        <span onclick="rate(1)">⭐</span>
+        <span onclick="rate(2)">⭐</span>
+        <span onclick="rate(3)">⭐</span>
+        <span onclick="rate(4)">⭐</span>
+        <span onclick="rate(5)">⭐</span>
+        <p id="ratingText"></p>
+    </div>
+
+    <button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+</section>
+
+<script>
+function goBack() {
+    window.location.href = "index.html";
+}
+
+function rate(stars) {
+    document.getElementById("ratingText").innerText = "You rated: " + stars + " ⭐";
+}
+
+function scrollToTrailer() {
+    document.getElementById("trailer").scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
